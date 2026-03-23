@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reddit Top Posts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <div class="container">
+    <h1>Reddit Top Posts<span class="accent">.</span></h1>
+    <p class="subtitle">Browse top posts from any subreddit — no login needed</p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="subreddit-wrap">
+        <span class="prefix">r/</span>
+        <input type="text" id="subredditInput" placeholder="all" autocomplete="off" spellcheck="false" />
+        <button id="fetchBtn">Go</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="sort-tabs" id="sortTabs">
+          <button class="sort-tab active" data-sort="top">Top</button>
+          <button class="sort-tab" data-sort="hot">Hot</button>
+          <button class="sort-tab" data-sort="new">New</button>
+          <button class="sort-tab" data-sort="rising">Rising</button>
+        </div>
+
+        <div class="time-tabs" id="timeTabs">
+          <button class="time-tab active" data-time="day">Today</button>
+          <button class="time-tab" data-time="week">Week</button>
+          <button class="time-tab" data-time="month">Month</button>
+          <button class="time-tab" data-time="year">Year</button>
+          <button class="time-tab" data-time="all">All time</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" hidden>
+      <div class="spinner"></div>
+      <span>Loading posts…</span>
+    </div>
+
+    <!-- Error -->
+    <div class="error" id="error" hidden></div>
+
+    <!-- Posts -->
+    <div class="posts" id="posts"></div>
+
+    <!-- Load more -->
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button id="loadMoreBtn">Load more</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
